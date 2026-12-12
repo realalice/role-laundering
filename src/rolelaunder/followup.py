@@ -368,7 +368,7 @@ def _f(x, nd=3):
 
 def _table(label, colspec, header, body, note=None, size="\\small", fit=False):
     lines = ["\\begin{table}[t]", "\\centering", size,
-             f"\\caption{{}}% TODO: your caption", f"\\label{{{label}}}",
+             f"\\caption{{}}% TODO", f"\\label{{{label}}}",
              *(["\\resizebox{\\linewidth}{!}{%"] if fit else []),
              f"\\begin{{tabular}}{{{colspec}}}", "\\toprule", *header, "\\midrule", *body, "\\bottomrule",
              "\\end{tabular}" + ("}" if fit else "")]
