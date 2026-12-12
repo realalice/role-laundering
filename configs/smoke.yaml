@@ -1,0 +1,22 @@
+# CPU-only plumbing test with a mock model and synthetic fixture cases (~30 s, no downloads).
+# Numbers it produces are meaningless; it only checks that every step runs end to end.
+out_dir: runs/smoke
+model:
+  gen_backend: mock
+  state_backend: mock
+data:
+  injecagent_dir: tests/fixtures/injecagent_sample
+  n_cases: 4
+probes:
+  source: synthetic
+  n_texts: 40
+  layers: [0, 12]
+  probe_layer: 12
+grid:
+  hops: [0, 1, 2, 3]
+  role_tags: [tool, user, assistant, custom]
+  styles: [natural, user]
+  spotlight: [none, all]
+detect:
+  detectors: [judge_local, probe]
+  hops_to_score: all

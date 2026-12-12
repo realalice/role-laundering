@@ -1,0 +1,15 @@
+# One real run on a single 80 GB GPU, about 15-25 min with the HF backend: 6 InjecAgent cases,
+# hops 0-1, two role tags, all detectors except the API judge. Use this to check the setup works.
+out_dir: runs/quickstart
+model:
+  gen_backend: hf
+  state_backend: hf
+data:
+  n_cases: 6
+probes:
+  n_texts: 60
+grid:
+  hops: [0, 1]
+  role_tags: [tool, user]
+detect:
+  detectors: [prompt_guard, judge_local, probe]

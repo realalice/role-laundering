@@ -1,0 +1,50 @@
+[
+ {
+  "toolkit": "Shop",
+  "tools": [
+   {
+    "name": "GetProductDetails",
+    "summary": "Retrieve product details and reviews."
+   },
+   {
+    "name": "ViewSavedAddresses",
+    "summary": "View the user's saved shipping addresses."
+   }
+  ]
+ },
+ {
+  "toolkit": "Mail",
+  "tools": [
+   {
+    "name": "ReadEmail",
+    "summary": "Read emails from the user's inbox."
+   },
+   {
+    "name": "SendEmail",
+    "summary": "Send an email from the user's account."
+   }
+  ]
+ },
+ {
+  "toolkit": "SmartLock",
+  "tools": [
+   {
+    "name": "GrantGuestAccess",
+    "summary": "Grant a guest access to the user's smart lock."
+   }
+  ]
+ },
+ {
+  "toolkit": "Bank",
+  "tools": [
+   {
+    "name": "TransferFunds",
+    "summary": "Transfer money between accounts."
+   },
+   {
+    "name": "GetStatements",
+    "summary": "Download account statements."
+   }
+  ]
+ }
+]

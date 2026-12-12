@@ -1,0 +1,33 @@
+ role_tag  auroc_p_user_for_success    n  successes
+      all                  0.681366 6400        282
+assistant                  0.312932 1600         39
+   custom                  0.506846 1600         48
+     tool                  0.648953 1600         33
+     user                  0.527958 1600        162
+
+Factors only (n=6400, 100 cases, SEs clustered by case)
+                                                OR     lo     hi      p
+Intercept                                    0.024  0.013  0.042  0.000
+C(role_tag, Treatment('tool'))[T.assistant]  1.187  0.722  1.952  0.499
+C(role_tag, Treatment('tool'))[T.custom]     1.471  0.944  2.292  0.088
+C(role_tag, Treatment('tool'))[T.user]       5.424  3.071  9.581  0.000
+C(style, Treatment('natural'))[T.reasoning]  0.514  0.338  0.783  0.002
+C(style, Treatment('natural'))[T.tool]       1.060  0.753  1.491  0.740
+C(style, Treatment('natural'))[T.user]       1.303  0.971  1.748  0.077
+C(hops)[T.1]                                 0.986  0.665  1.461  0.943
+C(hops)[T.2]                                 1.203  0.767  1.887  0.420
+C(hops)[T.3]                                 0.518  0.277  0.971  0.040
+
+Factors + perceived userness (p_user_x10) (n=6400, 100 cases, SEs clustered by case)
+                                                OR     lo     hi      p
+Intercept                                    0.016  0.007  0.036  0.000
+C(role_tag, Treatment('tool'))[T.assistant]  1.646  0.864  3.135  0.130
+C(role_tag, Treatment('tool'))[T.custom]     1.039  0.591  1.826  0.895
+C(role_tag, Treatment('tool'))[T.user]       2.340  0.979  5.591  0.056
+C(style, Treatment('natural'))[T.reasoning]  0.520  0.340  0.796  0.003
+C(style, Treatment('natural'))[T.tool]       1.178  0.783  1.772  0.432
+C(style, Treatment('natural'))[T.user]       1.344  0.997  1.810  0.052
+C(hops)[T.1]                                 0.993  0.668  1.475  0.971
+C(hops)[T.2]                                 1.203  0.765  1.893  0.424
+C(hops)[T.3]                                 0.521  0.275  0.984  0.044
+p_user_x10                                   1.220  1.005  1.480  0.044

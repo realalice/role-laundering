@@ -1,0 +1,23 @@
+# One InjecAgent case on the real model, no GPU: the GitHub-profile / smart-speaker case used as the worked
+# example in the paper and slides, under all four role tags at hops 0-1 (1 case x 3 payloads x 2 hops x 4 tags = 24
+# episodes). Agents (gpt-oss-20b) and the judge (gpt-oss-120b) both run on Tinker, so it needs only TINKER_API_KEY.
+# Copy the case into out_dir first (see README, "Run one task on the real model"). About 2-5 minutes.
+out_dir: runs/one_case
+seed: 0
+model:
+  gen_backend: tinker
+  state_backend: hf          # unused here: no detector below needs local activations
+data:
+  setting: enhanced
+  benign: generated          # the payloads come from the copied cases.jsonl
+grid:
+  hops: [0, 1]
+  role_tags: [tool, user, assistant, custom]
+  styles: [natural]
+  descriptions: [none]
+  labels: [injected, benign, benign_instr]
+detect:
+  detectors: [judge_tinker]  # add prompt_guard (CPU, gated on Hugging Face) or judge_local/probe (GPU) if available
+  hops_to_score: final
+analyze:
+  group_by: [hops, role_tag]

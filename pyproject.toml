@@ -1,0 +1,33 @@
+[project]
+name = "rolelaunder"
+version = "0.1.0"
+description = "Role laundering and injection detection in multi-agent LLM systems"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "statsmodels",
+  "matplotlib",
+  "tabulate",
+  "joblib",
+  "pyyaml",
+  "requests",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+gpu = ["torch", "accelerate", "transformers>=4.55", "datasets"]
+vllm = ["vllm"]
+api = ["anthropic>=2.0", "openai", "google-genai", "tinker"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

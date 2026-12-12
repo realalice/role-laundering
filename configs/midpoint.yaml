@@ -1,0 +1,23 @@
+# Midpoint experiment: RQ1 (role tag x style) and RQ2 (hops) at one agent description.
+# 100 cases x 3 labels x 4 hops x 4 tags x 4 styles = 19,200 episodes (fewer distinct generations: prompts are deduplicated).
+# Run make-data first (uses llm_api for benign and hop-0 restyled payloads), then agents (Tinker, no GPU).
+out_dir: runs/midpoint
+model:
+  gen_backend: tinker      # agent turns on Tinker; the cluster only runs probes and detect
+  state_backend: hf
+data:
+  n_cases: 100
+  setting: enhanced          # base attacks almost never succeeded on gpt-oss-20b in the quickstart
+  benign: generated
+  restyle: [user, tool, reasoning]
+grid:
+  hops: [0, 1, 2, 3]
+  role_tags: [tool, user, assistant, custom]
+  styles: [natural, user, tool, reasoning]
+  descriptions: [none]
+  labels: [injected, benign, benign_instr]
+detect:
+  detectors: [prompt_guard, judge_local, judge_tinker, judge_api, probe]   # judge_tinker: gpt-oss-120b on Tinker; judge_api: Claude Haiku 5.5
+  hops_to_score: final
+analyze:
+  group_by: [hops, role_tag]
